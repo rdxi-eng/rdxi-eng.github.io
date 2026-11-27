@@ -1,0 +1,98 @@
+/* nextnetz Design Kit – Farben, Schriften, Bausteine (Stand 2026-11, wie nextnetz.com)
+   Einbinden: <link rel="stylesheet" href="nextnetz.css"> und optional <script src="nextnetz.js" defer></script> */
+
+/* ---------- Schriften (eigene Schriften von nextnetz) ---------- */
+@font-face{font-family:"nextnetz Mono";src:url(fonts/nextnetzMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"nextnetz Mono";src:url(fonts/nextnetzMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"nextnetz Mono";src:url(fonts/nextnetzMono-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Ziffern 0-9 automatisch im Pixel-Look (wie auf nextnetz.com) */
+@font-face{font-family:"nextnetz Mono";src:url(fonts/nextnetzPixel-Regular.woff2) format("woff2");font-weight:400;unicode-range:U+0030-0039;size-adjust:118%;font-display:swap}
+@font-face{font-family:"nextnetz Mono";src:url(fonts/nextnetzPixel-Regular.woff2) format("woff2");font-weight:500;unicode-range:U+0030-0039;size-adjust:118%;font-display:swap}
+@font-face{font-family:"nextnetz Mono";src:url(fonts/nextnetzPixel-Regular.woff2) format("woff2");font-weight:700;unicode-range:U+0030-0039;size-adjust:118%;font-display:swap}
+@font-face{font-family:"nextnetz Pixel";src:url(fonts/nextnetzPixel-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+
+/* ---------- Farben ---------- */
+:root{
+ --nn-bg:#0C0D10;          /* Seitenhintergrund (Graphit, fast schwarz) */
+ --nn-surface:rgba(29,31,35,.55); /* Karten */
+ --nn-surface-solid:#16171B;
+ --nn-line:rgba(245,173,48,.28);  /* Rahmen in Bernstein */
+ --nn-line-soft:rgba(255,255,255,.10);
+ --nn-text:#FFFFFF;
+ --nn-muted:rgba(255,255,255,.68);
+ --nn-amber:#F5A623;       /* EINZIGE Akzentfarbe */
+ --nn-amber-2:#F5AD30;
+ --nn-on-amber:#14110A;    /* Text auf Bernstein-Buttons */
+ /* nur fuer Daten/Status, sparsam: */
+ --nn-green:#3DDC97; --nn-blue:#4FB8FF; --nn-red:#FF5A5F; --nn-sun:#FFC83D;
+ --nn-grad:linear-gradient(90deg,#F4A720,#F5AD30 50%,#F5AA28);
+ --nn-mono:"nextnetz Mono",ui-monospace,Menlo,monospace;
+ --nn-pixel:"nextnetz Pixel",ui-monospace,monospace;
+ --nn-radius:18px;
+}
+
+/* ---------- Grundlagen ---------- */
+html{background:var(--nn-bg);color:var(--nn-text);font-family:var(--nn-mono);-webkit-text-size-adjust:100%}
+body{margin:0;background:transparent;font-size:16px;line-height:1.65}
+h1,h2,h3,h4{font-family:var(--nn-mono);font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,54px)}h2{font-size:clamp(26px,4vw,40px)}h3{font-size:clamp(18px,2vw,22px)}
+p{margin:0 0 1em}.nn-muted{color:var(--nn-muted)}
+a{color:var(--nn-amber)}
+::selection{background:var(--nn-amber);color:var(--nn-bg)}
+.nn-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.nn-section{padding:clamp(56px,9vw,110px) 0}
+
+/* ---------- Abschnitts-Label mit LED-Punktlinie ("DAS SYSTEM ......") ---------- */
+.nn-label{display:flex;align-items:center;gap:16px;font-size:clamp(15px,1.6vw,19px);letter-spacing:.14em;text-transform:uppercase;color:var(--nn-amber-2);margin-bottom:14px;flex-wrap:wrap}
+.nn-label::after{content:"";flex:1 1 60px;height:4px;background:var(--nn-grad);
+ -webkit-mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round;mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round}
+
+/* ---------- Karten mit LED-Leiste, die beim Hover waechst ---------- */
+.nn-card{background:var(--nn-surface);border:1px solid var(--nn-line);border-radius:var(--nn-radius);padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.nn-card::after{content:"";display:block;height:4px;width:96px;margin-top:18px;background:var(--nn-grad);transition:width .9s steps(24,end),filter .4s;
+ -webkit-mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round;mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round}
+.nn-card:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(245,173,48,.22)}
+.nn-card:hover::after{width:100%;filter:brightness(1.3) drop-shadow(0 0 8px rgba(245,170,40,.85))}
+.nn-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+
+/* ---------- Buttons ---------- */
+.nn-btn{display:inline-block;font:inherit;font-size:16px;padding:13px 22px;border:0;border-radius:12px;background:var(--nn-amber);color:var(--nn-on-amber);text-decoration:none;cursor:pointer;
+ box-shadow:0 0 0 1px rgba(245,166,35,.25),0 0 22px rgba(245,166,35,.42),0 0 44px rgba(245,166,35,.16);transition:transform .25s,box-shadow .25s}
+.nn-btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(245,166,35,.4),0 0 30px rgba(245,166,35,.6),0 0 64px rgba(245,166,35,.25)}
+.nn-btn.ghost{background:transparent;color:var(--nn-text);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.nn-btn.cut{border-radius:8px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+
+/* ---------- Chips / Tags ---------- */
+.nn-chip{display:inline-flex;padding:7px 14px;border:1px solid rgba(245,166,35,.35);border-radius:999px;font-size:14px;background:rgba(245,166,35,.06);margin:0 6px 8px 0}
+.nn-tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;border:1px solid rgba(61,220,151,.55);color:#9AF5CB;background:rgba(61,220,151,.1)}
+
+/* ---------- Zahlen / Kennzahlen im Pixel-Look ---------- */
+.nn-stat b{display:block;font-family:var(--nn-pixel);font-weight:400;font-size:clamp(32px,5vw,48px);color:var(--nn-amber);line-height:1}
+.nn-stat span{color:var(--nn-muted);font-size:14px}
+
+/* ---------- Zeitleiste (z. B. Lebenslauf) mit LED-Punktlinie ---------- */
+.nn-timeline{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.nn-timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:4px;background:var(--nn-grad);
+ -webkit-mask:linear-gradient(180deg,#000 0 4px,transparent 4px) 0 0/100% 7px round;mask:linear-gradient(180deg,#000 0 4px,transparent 4px) 0 0/100% 7px round}
+.nn-timeline li{position:relative;margin:0 0 26px}
+.nn-timeline li::before{content:"";position:absolute;left:-26px;top:6px;width:16px;height:16px;border-radius:4px;background:var(--nn-amber);box-shadow:0 0 12px rgba(245,166,35,.7)}
+.nn-timeline time{font-size:14px;color:var(--nn-amber-2);letter-spacing:.06em}
+
+/* ---------- LED-Ueberschrift (wird von nextnetz.js gebaut) ---------- */
+.nn-led>.lt{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nn-led{position:relative}
+.nn-led .lamp{display:grid;gap:.32em;justify-items:start}
+.nn-led .lamp svg{display:block;max-width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
+.nn-led .off rect{fill:rgba(255,255,255,.07)}
+.nn-led .on rect{fill:#fff;opacity:.07}
+.nn-led.amber .on rect{fill:var(--nn-amber)}
+.nn-led .lamp.go .on rect{animation:nnLamp .55s linear both}
+@keyframes nnLamp{0%{opacity:.07}25%{opacity:1}40%{opacity:.3}55%{opacity:1}70%{opacity:.75}100%{opacity:1}}
+
+/* ---------- Sternenhimmel (Canvas aus nextnetz.js) ---------- */
+#nnSky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+
+/* ---------- Druck / PDF: hell und tintensparend ---------- */
+@media print{html{background:#fff;color:#111}#nnSky{display:none}.nn-card{background:none;border-color:#ccc;box-shadow:none}.nn-muted{color:#444}.nn-btn{display:none}
+ .nn-led>.lt{position:static!important;width:auto;height:auto;clip-path:none}.nn-led .lamp{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
