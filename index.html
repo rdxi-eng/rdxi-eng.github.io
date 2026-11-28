@@ -87,6 +87,11 @@
     -webkit-mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round;mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round}
   .lead{font-size:clamp(17px,1.9vw,20px);line-height:1.55;margin-bottom:14px}
   .wrapbox .nn-muted{max-width:none}
+  .about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+  .facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
+  .facts dt{color:var(--ink-amber)} .facts dd{margin:0}
+  .facts::after{grid-column:1/-1}
+  @media(max-width:720px){.about{grid-template-columns:1fr}}
   @media(max-width:720px){.wrapbox .photo{width:44%;margin:4px 0 12px 14px;shape-margin:10px}.lead{font-size:15px;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}}
 </style>
 </head>
@@ -95,6 +100,7 @@
 <header class="top"><div class="nn-wrap"><nav>
   <a class="me" href="#start">Roman Denysov</a>
   <div class="links">
+    <a href="#ueber-mich" data-de="Über mich" data-en="About">Über mich</a>
     <a href="#kompetenzen" data-de="Kompetenzen" data-en="Skills">Kompetenzen</a>
     <a href="#erfahrung" data-de="Erfahrung" data-en="Experience">Erfahrung</a>
     <a href="#ausbildung" data-de="Ausbildung" data-en="Education">Ausbildung</a>
@@ -122,6 +128,23 @@
   </div>
 </div></section>
 
+<section class="nn-section" id="ueber-mich"><div class="nn-wrap">
+  <div class="nn-label" data-de="Über mich" data-en="About me">Über mich</div>
+  <div class="about">
+    <div>
+      <p class="lead" data-de="Mein Weg führt von elektrischen Antrieben und Steuerplatinen über Elektroplanung, Photovoltaik und Ladeinfrastruktur bis in den Reinraum der Halbleiterindustrie." data-en="My path leads from electric drives and control boards through electrical design, photovoltaics and EV charging infrastructure into the cleanroom of the semiconductor industry.">Mein Weg führt von elektrischen Antrieben und Steuerplatinen über Elektroplanung, Photovoltaik und Ladeinfrastruktur bis in den Reinraum der Halbleiterindustrie.</p>
+      <p class="nn-muted" data-de="Mich reizen Anlagen, bei denen Mechanik, Vakuum, Pneumatik, Sensorik und Elektrik zusammenspielen – und Fehler, die man nur mit systematischem Vorgehen findet." data-en="I am drawn to systems where mechanics, vacuum, pneumatics, sensors and electrical engineering work together – and to faults that can only be found with a systematic approach.">Mich reizen Anlagen, bei denen Mechanik, Vakuum, Pneumatik, Sensorik und Elektrik zusammenspielen – und Fehler, die man nur mit systematischem Vorgehen findet.</p>
+      <p class="nn-muted" data-de="Ich arbeite strukturiert und eigenverantwortlich, dokumentiere sauber und lerne gern Neues: Deutsch habe ich in Sprachkursen und im Berufsalltag gelernt, und mit KI-Werkzeugen wie Claude mache ich Dokumentation und Analysen schneller und genauer." data-en="I work in a structured, self-reliant way, document carefully and enjoy learning: I learned German in language courses and on the job, and I use AI tools such as Claude to make documentation and analysis faster and more precise.">Ich arbeite strukturiert und eigenverantwortlich, dokumentiere sauber und lerne gern Neues: Deutsch habe ich in Sprachkursen und im Berufsalltag gelernt, und mit KI-Werkzeugen wie Claude mache ich Dokumentation und Analysen schneller und genauer.</p>
+    </div>
+    <dl class="nn-card facts">
+      <dt data-de="Wohnort" data-en="Location">Wohnort</dt><dd>Aachen</dd>
+      <dt data-de="Herkunft" data-en="Origin">Herkunft</dt><dd data-de="Odessa, Ukraine" data-en="Odessa, Ukraine">Odessa, Ukraine</dd>
+      <dt data-de="Familie" data-en="Family">Familie</dt><dd data-de="verheiratet, eine Tochter" data-en="married, one daughter">verheiratet, eine Tochter</dd>
+      <dt data-de="Interessen" data-en="Interests">Interessen</dt><dd data-de="Fotografie, Automatisierung, KI" data-en="Photography, automation, AI">Fotografie, Automatisierung, KI</dd>
+    </dl>
+  </div>
+</div></section>
+
 <section class="nn-section"><div class="nn-wrap">
   <div class="nn-label" data-de="Kennzahlen" data-en="Key figures">Kennzahlen</div>
   <div class="nn-grid">
@@ -137,7 +160,7 @@
   <div class="nn-grid">
     <div class="nn-card"><div class="num">01</div><h3 data-de="Inbetriebnahme" data-en="Commissioning">Inbetriebnahme</h3><p class="nn-muted" data-de="Aufbau, Konfiguration und Inbetriebnahme von Anlagen und Prozessmodulen." data-en="Assembly, configuration and start-up of equipment and process modules.">Aufbau, Konfiguration und Inbetriebnahme von Anlagen und Prozessmodulen.</p></div>
     <div class="nn-card"><div class="num">02</div><h3 data-de="Fehlerdiagnose" data-en="Troubleshooting">Fehlerdiagnose</h3><p class="nn-muted" data-de="Systematische Störungssuche an Vakuum-, Pneumatik-, Sensor- und Elektrosystemen." data-en="Systematic fault finding on vacuum, pneumatic, sensor and electrical systems.">Systematische Störungssuche an Vakuum-, Pneumatik-, Sensor- und Elektrosystemen.</p></div>
-    <div class="nn-card"><div class="num">03</div><h3 data-de="Elektrotechnik" data-en="Electrical engineering">Elektrotechnik</h3><p class="nn-muted" data-de="Schaltschrankbau, Elektroplanung mit AutoCAD, PV-Anlagen und Ladestationen." data-en="Control cabinets, electrical design in AutoCAD, PV systems and EV chargers.">Schaltschrankbau, Elektroplanung mit AutoCAD, PV-Anlagen und Ladestationen.</p></div>
+    <div class="nn-card"><div class="num">03</div><h3 data-de="Elektrotechnik" data-en="Electrical engineering">Elektrotechnik</h3><p class="nn-muted" data-de="Schaltschrankbau, Elektroplanung mit AutoCAD und HagerCAD, PV-Anlagen und Ladestationen." data-en="Control cabinets, electrical design in AutoCAD and HagerCAD, PV systems and EV chargers.">Schaltschrankbau, Elektroplanung mit AutoCAD und HagerCAD, PV-Anlagen und Ladestationen.</p></div>
     <div class="nn-card"><div class="num">04</div><h3 data-de="Antriebstechnik" data-en="Drive technology">Antriebstechnik</h3><p class="nn-muted" data-de="Servomotoren, Frequenzumrichter, Steuerplatinen und Mikroprozessorsteuerungen." data-en="Servo motors, frequency inverters, control boards and microprocessor controls.">Servomotoren, Frequenzumrichter, Steuerplatinen und Mikroprozessorsteuerungen.</p></div>
     <div class="nn-card"><div class="num">05</div><h3 data-de="KI mit Claude" data-en="AI with Claude">KI mit Claude</h3><p class="nn-muted" data-de="Technische Dokumentation, Fehleranalyse und effizientere Arbeitsabläufe mit KI." data-en="Technical documentation, fault analysis and more efficient workflows with AI.">Technische Dokumentation, Fehleranalyse und effizientere Arbeitsabläufe mit KI.</p></div>
   </div>
@@ -196,7 +219,7 @@
 <section class="nn-section"><div class="nn-wrap">
   <div class="nn-label" data-de="Kenntnisse & Sprachen" data-en="Skills & languages">Kenntnisse & Sprachen</div>
   <div class="chips">
-    <span class="nn-chip" data-de="KI mit Claude" data-en="AI with Claude">KI mit Claude</span><span class="nn-chip">MOCVD</span><span class="nn-chip" data-de="Vakuumtechnik" data-en="Vacuum technology">Vakuumtechnik</span><span class="nn-chip" data-de="Pneumatik" data-en="Pneumatics">Pneumatik</span><span class="nn-chip" data-de="Sensorik" data-en="Sensors">Sensorik</span><span class="nn-chip">AutoCAD</span><span class="nn-chip">3D-CAD</span><span class="nn-chip">Git / GitHub</span><span class="nn-chip">Apple Shortcuts</span>
+    <span class="nn-chip" data-de="KI mit Claude" data-en="AI with Claude">KI mit Claude</span><span class="nn-chip">MOCVD</span><span class="nn-chip" data-de="Vakuumtechnik" data-en="Vacuum technology">Vakuumtechnik</span><span class="nn-chip" data-de="Pneumatik" data-en="Pneumatics">Pneumatik</span><span class="nn-chip" data-de="Sensorik" data-en="Sensors">Sensorik</span><span class="nn-chip">AutoCAD</span><span class="nn-chip">HagerCAD</span><span class="nn-chip" data-de="Solid Edge (3D-CAD)" data-en="Solid Edge (3D CAD)">Solid Edge (3D-CAD)</span><span class="nn-chip">Git / GitHub</span><span class="nn-chip">Apple Shortcuts</span>
   </div>
   <div class="chips">
     <span class="nn-chip" data-de="Russisch · Muttersprache" data-en="Russian · native">Russisch · Muttersprache</span><span class="nn-chip" data-de="Ukrainisch · Muttersprache" data-en="Ukrainian · native">Ukrainisch · Muttersprache</span><span class="nn-chip" data-de="Deutsch · B1" data-en="German · B1">Deutsch · B1</span><span class="nn-chip" data-de="Englisch · gut (technisch)" data-en="English · good (technical)">Englisch · gut (technisch)</span>
