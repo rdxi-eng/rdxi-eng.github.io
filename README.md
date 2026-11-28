@@ -8,6 +8,7 @@ Einseitige Lebenslauf-Website im nextnetz-Stil, gehostet mit **GitHub Pages**:
 |---|---|
 | `index.html` | Die ganze Seite (Texte DE/EN stehen in `data-de` / `data-en`) |
 | `nextnetz.css`, `nextnetz.js`, `fonts/` | nextnetz Design Kit (nicht ändern) |
+| `globe.js` | Interaktiver Globus von nextnetz.com + Karriere-Route (Stationen stehen in `index.html` unter `#route`) |
 | `portrait.jpg` | Foto (600 × 800 px, 3:4) |
 | `Lebenslauf_Roman_Denysov_web.pdf` | PDF für „PDF herunterladen“ (ohne Adresse/Geburtsdatum) |
 

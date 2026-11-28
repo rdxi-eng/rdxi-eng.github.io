@@ -94,6 +94,40 @@
   @media(max-width:720px){.about{grid-template-columns:1fr}}
   @media(max-width:720px){.wrapbox .photo{width:44%;margin:4px 0 12px 14px;shape-margin:10px}.lead{font-size:15px;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}}
 </style>
+<style>
+  /* ---- Globus-Abschnitt (dunkles Fenster im hellen Layout, wie nextnetz.com) ---- */
+  .globe-sec{margin-top:clamp(56px,9vw,110px);background:#0C0D10;color:#fff;overflow:hidden}
+  .gbox{position:relative;min-height:clamp(560px,86vh,820px)}
+  .gbox canvas.globe{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:pan-y}
+  .gbox canvas.gbg,.gbox canvas.ggl{pointer-events:none}
+  .gpanel{position:relative;z-index:1;padding-top:clamp(40px,6vw,72px);pointer-events:none}
+  .gpanel .nn-label{color:#F5AD30}
+  .gpanel h2{color:#fff;margin-bottom:6px}
+  .ghint{color:rgba(255,255,255,.6);font-size:14px;margin:0 0 18px}
+  #route{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:360px;pointer-events:auto}
+  #route button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:12px;width:100%;
+    padding:9px 14px;border-radius:12px;background:rgba(22,23,27,.72);border:1px solid rgba(245,166,35,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,border-color .25s,transform .25s}
+  #route button:hover{border-color:rgba(245,166,35,.6);transform:translateX(4px)}
+  #route button.on{background:rgba(245,166,35,.16);border-color:#F5A623;box-shadow:0 0 22px rgba(245,166,35,.25)}
+  #route time{grid-row:span 2;color:#F5AD30;font-size:13px;align-self:center;min-width:3.2em}
+  #route b{font-weight:500;color:#fff}
+  #route span{font-size:13px;color:rgba(255,255,255,.65)}
+  #route button[data-plan]{border-style:dashed}
+  @media(max-width:720px){
+    .gbox{min-height:720px}
+    #route{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;max-width:none;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:-20px}
+    #route li{scroll-snap-align:start}
+  }
+  /* ---- Interaktivität ---- */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  #prog{position:fixed;left:0;top:0;height:4px;width:0;z-index:20;background:var(--nn-grad);
+    -webkit-mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round;mask:linear-gradient(90deg,#000 0 4px,transparent 4px) 0 0/7px 100% round}
+  .typed::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:2px;vertical-align:-.12em;background:var(--nn-amber);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .tilt{transform-style:preserve-3d;will-change:transform}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.typed::after{animation:none}}
+</style>
 </head>
 <body data-no-sky>
 
@@ -103,6 +137,7 @@
     <a href="#ueber-mich" data-de="Über mich" data-en="About">Über mich</a>
     <a href="#kompetenzen" data-de="Kompetenzen" data-en="Skills">Kompetenzen</a>
     <a href="#erfahrung" data-de="Erfahrung" data-en="Experience">Erfahrung</a>
+    <a href="#weg" data-de="Mein Weg" data-en="My path">Mein Weg</a>
     <a href="#ausbildung" data-de="Ausbildung" data-en="Education">Ausbildung</a>
     <a href="#kontakt" class="keep" data-de="Kontakt" data-en="Contact">Kontakt</a>
     <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / Switch language">EN</button>
@@ -200,6 +235,22 @@
   </ol>
 </div></section>
 
+<section class="globe-sec" id="weg"><div class="gbox" id="gbox">
+  <div class="gpanel nn-wrap">
+    <div class="nn-label" data-de="Mein Weg" data-en="My path">Mein Weg</div>
+    <h2 data-de="Von Odessa nach Aachen." data-en="From Odessa to Aachen.">Von Odessa nach Aachen.</h2>
+    <p class="ghint" data-de="Station antippen · Globus drehen" data-en="Tap a stop · spin the globe">Station antippen · Globus drehen</p>
+    <ol id="route">
+      <li><button type="button" data-geo="45.35,28.84" data-city="Ismajil"><time>2006</time><b>Ismajil</b><span data-de="Technikum, Techniker-Elektriker" data-en="Technical college, electrical technician">Technikum, Techniker-Elektriker</span></button></li>
+      <li><button type="button" data-geo="46.48,30.73" data-city="Odessa"><time>2010</time><b>Odessa</b><span data-de="Studium Elektromechanik, erste Stationen" data-en="Electromechanics degree, first jobs">Studium Elektromechanik, erste Stationen</span></button></li>
+      <li><button type="button" data-geo="51.40,11.96" data-city="Schkopau"><time>2020</time><b>Schkopau</b><span data-de="Antriebstechnik, erster Job in Deutschland" data-en="Drive technology, first job in Germany">Antriebstechnik, erster Job in Deutschland</span></button></li>
+      <li><button type="button" data-geo="50.80,6.48" data-city="Düren"><time>2020</time><b>Düren</b><span data-de="Elektroplanung, PV und Ladestationen" data-en="Electrical design, PV and EV chargers">Elektroplanung, PV und Ladestationen</span></button></li>
+      <li><button type="button" data-geo="50.87,6.10" data-city="Herzogenrath"><time>2023</time><b>Herzogenrath</b><span data-de="AIXTRON SE, MOCVD-Anlagen" data-en="AIXTRON SE, MOCVD systems">AIXTRON SE, MOCVD-Anlagen</span></button></li>
+      <li><button type="button" data-geo="51.44,5.47" data-city="Niederlande" data-plan><time data-de="nächster Schritt" data-en="next step">nächster Schritt</time><b data-de="Niederlande" data-en="Netherlands">Niederlande</b><span data-de="offen für Positionen in DE und NL" data-en="open to roles in DE and NL">offen für Positionen in DE und NL</span></button></li>
+    </ol>
+  </div>
+</div></section>
+
 <section class="nn-section" id="ausbildung"><div class="nn-wrap">
   <div class="nn-label" data-de="Ausbildung" data-en="Education">Ausbildung</div>
   <h2 class="nn-led" data-de="Studium" data-en="Studies">Studium</h2>
@@ -263,5 +314,27 @@
   apply(lang);
 </script>
 <script src="nextnetz.js" defer></script>
+<script>
+/* ---- Interaktivität: Scroll-Fortschritt, Einblenden, Zähler, Tipp-Effekt, 3D-Karten ---- */
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);
+const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'};addEventListener('scroll',upd,{passive:true});upd();
+if(!reduce&&'IntersectionObserver' in window){
+ const els=document.querySelectorAll('.nn-card,.nn-timeline>li,.about>*,.chips,.wrapbox .lead');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+ const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const b=e.target,m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],suf=m[2],t0=performance.now();
+  (function f(now){const k=Math.min(1,(now-t0)/1200),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v+suf;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+ document.querySelectorAll('.nn-stat b').forEach(b=>cnt.observe(b));
+ const pr=document.querySelector('.prompt');if(pr){const b=pr.querySelector('b');const tail=pr.lastChild;const full=':~$ whoami';tail.textContent='';pr.classList.add('typed');let i=0;
+  setTimeout(function t(){tail.textContent=full.slice(0,++i);if(i<full.length)setTimeout(t,70+Math.random()*60)},500)}
+ if(matchMedia('(hover:hover)').matches)document.querySelectorAll('#kompetenzen .nn-card').forEach(c=>{c.classList.add('tilt');
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateX('+(-y*7)+'deg) rotateY('+(x*9)+'deg) translateY(-3px)'});
+  c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+}
+})();
+</script>
+<script src="globe.js" defer></script>
 </body>
 </html>
